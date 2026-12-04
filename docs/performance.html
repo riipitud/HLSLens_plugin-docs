@@ -65,7 +65,7 @@
       <p class="kicker">Reference</p>
       <h1>Performance</h1>
 
-<p>How much GPU time HLSLens takes depends mostly on <em>how</em> you set it up and on the scene. In the tests below, with bloom and lens flares on, it ranged from slightly cheaper than the engine's own post-processing to about 1 ms more. Most of that range comes from one choice, the lens flare profile and above all its glare mode. The other effects are small and cost about the same, they don't depend on the scene itself.</p>
+<p>How much GPU time HLSLens takes depends mostly on <em>how</em> you set it up and on the scene. In the tests below, with bloom and lens flares on, it cost about 0.6 to 1.5 ms more than the engine's own post-processing. The scene makes the biggest difference, then the lens flare profile and above all its glare mode. The other effects are small and cost about the same, they don't depend on the scene itself.</p>
 <p>So instead of one number, this page shows what each effect costs and how the engine compares in two very different scenes. Your hardware, resolution and scene will give different numbers. These are just examples, not promises.</p>
 
 <h2 id="test-setup">Test setup</h2>
@@ -100,24 +100,24 @@
 <tbody>
 <tr>
 <td>Classic Prime (Three Streak)</td>
-<td>1.60 ms, glare 1.42</td>
-<td>0.60 ms, glare 0.27</td>
+<td>0.82 ms, glare 0.50</td>
+<td>—</td>
 </tr>
 <tr>
 <td>Diffraction Star (Diffraction Starburst)</td>
-<td>1.27 ms, glare 1.14</td>
-<td>0.96 ms, glare 0.75</td>
+<td>—</td>
+<td>0.69 ms, glare 0.47</td>
 </tr>
 <tr>
 <td>Anamorphic Azure (Directional Blur)</td>
-<td>0.40 ms, glare 0.21</td>
-<td>0.48 ms, glare 0.28</td>
+<td>—</td>
+<td>—</td>
 </tr>
 </tbody>
 </table></div>
-<p>The glare cost depends a lot on the scene. Three Streak was about five times more expensive in the sunny farm than at night, because it does more work the more of the screen is bright. Diffraction Starburst changed less between the scenes, so at night it was the most expensive one. Directional Blur was the cheapest overall in both scenes, although at night Three Streak glare cost about the same.</p>
-<p>The rest is small. The ghosts and halo took 0.11 to 0.30 ms, a bit more in the night scene with its many separate lights. The streaks of the anamorphic profile took 0.05 ms, it is the cheapest lens flare effect.</p>
-<p>The <strong>Lens Flare Quality</strong> mostly changes the ghosts. With Diffraction Star in the farm scene:</p>
+<p>The glare is the biggest part of the lens flare cost. In the full comparison <a href="#compared-with-the-engine">below</a>, Directional Blur was the cheapest in both scenes and Diffraction Starburst the most expensive.</p>
+<p>The rest is small. The ghosts and halo took 0.19 to 0.29 ms. The streaks of the anamorphic profile took 0.05 ms, it is the cheapest lens flare effect.</p>
+<p>The <strong>Lens Flare Quality</strong> mostly changes the ghosts. With Diffraction Star in the farm scene, measured with an earlier version of HLSLens, so compare the rows with each other rather than with the numbers above:</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -302,37 +302,37 @@
 <tr>
 <td>Farm</td>
 <td>Classic Prime</td>
-<td>2.15 / 3.19 ms</td>
-<td>+1.04 ms (+48%)</td>
+<td>1.06 / 2.42 ms</td>
+<td>+1.36 ms (+128%)</td>
 </tr>
 <tr>
 <td>Farm</td>
 <td>Diffraction Star</td>
-<td>2.15 / 2.88 ms</td>
-<td>+0.73 ms (+34%)</td>
+<td>1.06 / 2.53 ms</td>
+<td>+1.47 ms (+139%)</td>
 </tr>
 <tr>
 <td>Farm</td>
 <td>Anamorphic Azure</td>
-<td>2.15 / 2.08 ms</td>
-<td>−0.07 ms (−3%)</td>
+<td>1.06 / 2.37 ms</td>
+<td>+1.31 ms (+124%)</td>
 </tr>
 <tr>
 <td>Soul City</td>
 <td>Classic Prime</td>
-<td>1.52 / 2.15 ms</td>
-<td>+0.63 ms (+41%)</td>
+<td>1.51 / 2.16 ms</td>
+<td>+0.65 ms (+43%)</td>
 </tr>
 <tr>
 <td>Soul City</td>
 <td>Diffraction Star</td>
-<td>1.52 / 2.54 ms</td>
-<td>+1.02 ms (+67%)</td>
+<td>1.51 / 2.38 ms</td>
+<td>+0.87 ms (+58%)</td>
 </tr>
 <tr>
 <td>Soul City</td>
 <td>Anamorphic Azure</td>
-<td>1.52 / 2.09 ms</td>
+<td>1.51 / 2.08 ms</td>
 <td>+0.57 ms (+38%)</td>
 </tr>
 </tbody>
@@ -340,7 +340,7 @@
 <p>The percentages look large because post-processing is a small part of the frame. Next to the whole frame the difference is a few percent, see the scene sections below.</p>
 
 <h3 id="farm-scene">Farm scene</h3>
-<p>A sunny stylized scene looking toward the sun, so there is a lot of bright sky for the glare to work with. This is close to the worst case for Three Streak glare.</p>
+<p>A sunny stylized scene looking toward the sun, so there is a lot of bright sky for the glare to work with.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -352,39 +352,39 @@
 <tbody>
 <tr>
 <td>Engine default</td>
-<td>2.15 ms</td>
-<td>21.77 ms</td>
-</tr>
-<tr>
-<td>Classic Prime</td>
-<td>3.19 ms</td>
-<td>22.44 ms</td>
-</tr>
-<tr>
-<td>Diffraction Star</td>
-<td>2.88 ms</td>
+<td>1.06 ms</td>
 <td>22.34 ms</td>
 </tr>
 <tr>
+<td>Classic Prime</td>
+<td>2.42 ms</td>
+<td>23.50 ms</td>
+</tr>
+<tr>
+<td>Diffraction Star</td>
+<td>2.53 ms</td>
+<td>—</td>
+</tr>
+<tr>
 <td>Anamorphic Azure</td>
-<td>2.08 ms</td>
-<td>21.39 ms</td>
+<td>2.37 ms</td>
+<td>—</td>
 </tr>
 </tbody>
 </table></div>
 <div class="grid">
 <figure>
-  <a href="assets/images/performance/farm-engine.webp"><img src="assets/images/performance/farm-engine.webp" alt="Unreal Engine stat gpu overlay over a sunny farm scene with the engine's default post-processing. Postprocessing 2.15 ms." loading="lazy"></a>
-  <figcaption>Engine default: 2.15 ms.</figcaption>
+  <a href="assets/images/performance/farm-engine.webp"><img src="assets/images/performance/farm-engine.webp" alt="Unreal Engine stat gpu overlay over a sunny farm scene with the engine's default post-processing. Postprocessing 1.06 ms." loading="lazy"></a>
+  <figcaption>Engine default: 1.06 ms.</figcaption>
 </figure>
 <figure>
-  <a href="assets/images/performance/farm-classic-prime.webp"><img src="assets/images/performance/farm-classic-prime.webp" alt="The same farm scene with HLSLens and the Classic Prime lens flare profile. Postprocessing 3.19 ms." loading="lazy"></a>
-  <figcaption>Classic Prime: 3.19 ms, the most expensive result in this scene.</figcaption>
+  <a href="assets/images/performance/farm-classic-prime.webp"><img src="assets/images/performance/farm-classic-prime.webp" alt="The same farm scene with HLSLens and the Classic Prime lens flare profile. Postprocessing 2.42 ms." loading="lazy"></a>
+  <figcaption>Classic Prime: 2.42 ms.</figcaption>
 </figure>
 </div>
 
 <h3 id="soul-city-scene">Soul City scene</h3>
-<p>Epic's Soul City sample at night: a dark city with many small neon signs and windows. Much less of the screen is bright, so Three Streak glare is cheap here, but the frame as a whole is far heavier.</p>
+<p>Epic's Soul City sample at night: a dark city with many small neon signs and windows. Much less of the screen is bright, but the frame as a whole is far heavier.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -396,41 +396,41 @@
 <tbody>
 <tr>
 <td>Engine default</td>
-<td>1.52 ms</td>
-<td>57.71 ms</td>
+<td>1.51 ms</td>
+<td>52.24 ms</td>
 </tr>
 <tr>
 <td>Classic Prime</td>
-<td>2.15 ms</td>
-<td>59.01 ms</td>
+<td>2.16 ms</td>
+<td>—</td>
 </tr>
 <tr>
 <td>Diffraction Star</td>
-<td>2.54 ms</td>
-<td>59.23 ms</td>
+<td>2.38 ms</td>
+<td>53.42 ms</td>
 </tr>
 <tr>
 <td>Anamorphic Azure</td>
-<td>2.09 ms</td>
-<td>58.79 ms</td>
+<td>2.08 ms</td>
+<td>—</td>
 </tr>
 </tbody>
 </table></div>
 <div class="grid">
 <figure>
-  <a href="assets/images/performance/soul-city-engine.webp"><img src="assets/images/performance/soul-city-engine.webp" alt="Unreal Engine stat gpu overlay over the Soul City night scene with the engine's default post-processing. Postprocessing 1.52 ms." loading="lazy"></a>
-  <figcaption>Engine default: 1.52 ms.</figcaption>
+  <a href="assets/images/performance/soul-city-engine.webp"><img src="assets/images/performance/soul-city-engine.webp" alt="Unreal Engine stat gpu overlay over the Soul City night scene with the engine's default post-processing. Postprocessing 1.51 ms." loading="lazy"></a>
+  <figcaption>Engine default: 1.51 ms.</figcaption>
 </figure>
 <figure>
-  <a href="assets/images/performance/soul-city-diffraction-star.webp"><img src="assets/images/performance/soul-city-diffraction-star.webp" alt="The same Soul City scene with HLSLens and the Diffraction Star lens flare profile. Postprocessing 2.54 ms." loading="lazy"></a>
-  <figcaption>Diffraction Star: 2.54 ms, the most expensive result in this scene.</figcaption>
+  <a href="assets/images/performance/soul-city-diffraction-star.webp"><img src="assets/images/performance/soul-city-diffraction-star.webp" alt="The same Soul City scene with HLSLens and the Diffraction Star lens flare profile. Postprocessing 2.38 ms." loading="lazy"></a>
+  <figcaption>Diffraction Star: 2.38 ms, the most expensive result in this scene.</figcaption>
 </figure>
 </div>
-<p class="section-note">The screenshots show the most expensive result in each scene. Click an image to open it at full size.</p>
+<p class="section-note">Click an image to open it at full size.</p>
 
 <h2 id="reducing-the-cost">Reducing the cost</h2>
 <ul>
-<li><strong>Pick the glare mode carefully.</strong> It is the biggest cost. Directional Blur is the cheapest. Three Streak gets expensive in bright scenes, and Diffraction Starburst was expensive in both test scenes.</li>
+<li><strong>Pick the glare mode carefully.</strong> It is the biggest cost. Directional Blur was the cheapest in both test scenes and Diffraction Starburst the most expensive.</li>
 <li><strong>Leave unused effects at exactly 0.0.</strong> Then they don't run and waste performance.</li>
 <li><strong>Use Basic chromatic aberration</strong> if you don't need the Spectral look. It costs way less.</li>
 <li><strong>Keep bloom and lens flares on Standard quality</strong> unless you can see the difference. Cinematic bloom costs about 0.1 ms more. It's only meant for cinematic projects, it's not really worth it otherwise.</li>
