@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Quick start · HLSLens documentation</title>
   <meta name="description" content="Add the Advanced Post Process Volume, enable effects and toggle HLSLens at runtime.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html" aria-current="page">Quick start</a>
           <ul class="on-page">
@@ -53,13 +52,11 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Getting started</p>
       <h1>Quick start</h1>
 
 <p>From a fresh install to a working setup in three steps.</p>
@@ -70,18 +67,15 @@
   <figcaption>You can also find it from the <strong>Add</strong> (+) menu in the toolbar: type its name in the search box and click the result to place it.</figcaption>
 </figure>
 <p>It works like the engine's own Post Process Volume. You can move it, resize it, stack several and let them overlap. Tick <strong>Infinite Extent (Unbound)</strong> in the Details panel if it should affect the whole level, which is what most people want for their main volume.</p>
-<aside class="callout warning">
-<p class="callout-title">Your level needs an Advanced Post Process Volume</p>
+<aside class="warning">
+<p><strong>Your level needs an Advanced Post Process Volume</strong></p>
 <p>Without one, the custom effects have nothing to read their settings from, and the scene can look distorted or oversaturated.</p>
 </aside>
 <p>A new volume comes ready to use. It already has the Classic Prime <a href="lens-flares.html#profile-and-volume">lens flare profile</a> and a material called <code>M_EnginePPDisabler</code> in its <strong>Blendables</strong> list. It's part of how HLSLens takes over from the engine's post-processing, so leave it there.</p>
 <h2 id="2-turn-on-the-effects-you-want">2. Turn on the effects you want</h2>
 <p>Everything is set in the volume's Details panel. Setup is the same in singleplayer and multiplayer projects.</p>
 <p>Bloom, lens flares, halation and a light vignette are on from the start. <strong>Film Grain</strong>, <strong>Chromatic Aberration</strong> and <strong>Lens Distortion</strong> are off (intensity 0.0), so raise their intensity to turn them on.</p>
-<aside class="callout note">
-<p class="callout-title">0.0 means off, anything else means on</p>
-<p>At exactly 0.0 an effect doesn't run and costs nothing. Even a tiny value like 0.05 has the full cost of the effect, so set unused effects back to 0.0 rather than just very low.</p>
-</aside>
+<p>0.0 means off, anything else means on. At exactly 0.0 an effect doesn't run and costs nothing. Even a tiny value like 0.05 has the full cost of the effect, so set unused effects back to 0.0 rather than just very low.</p>
 <h2 id="3-turn-hlslens-on-or-off-at-runtime">3. Turn HLSLens on or off at runtime</h2>
 <p>You can switch the plugin off and on without restarting the editor, which is handy for before/after comparisons:</p>
 <div class="table-wrap"><table>
@@ -102,8 +96,8 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout warning">
-<p class="callout-title">Hide the volumes too</p>
+<aside class="warning">
+<p><strong>Hide the volumes too</strong></p>
 <p>When you turn HLSLens off this way, also hide or disable your Advanced Post Process Volumes. The engine's post-processing wasn't made for HLSLens' settings, and running both can make the scene look darker than it should.</p>
 </aside>
 <p>More commands are under <a href="console-variables.html">Console variables</a>. From here, the <a href="lens-flares.html">Lens flares</a> and <a href="bloom.html">Bloom</a> pages are good places to continue.</p>

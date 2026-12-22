@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Film grain · HLSLens documentation</title>
   <meta name="description" content="Procedural and texture-based film grain, tonal response and every setting.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -54,18 +53,16 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Film grain</h1>
 
 <p>Film grain is the fine, noisy texture in film footage. It comes from the tiny light-sensitive particles in the film. In a game it makes a scene feel as if it was filmed.</p>
 <p>HLSLens makes the grain on the GPU, so you don't need a texture. It changes at film speed, 24 times a second by default, no matter how fast your game runs. If you'd rather use a scan of real film (film grain texture), you can do that too.</p>
-<div class="glance">
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd>Film Grain on the volume, split into Grain, Values and Texture</dd>
@@ -143,10 +140,7 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>Lower the Frame Rate for a choppier, more vintage look. The grain runs at this rate whatever your game's FPS is, it also keeps moving when the game is paused. The Frame Rate is capped by the game's FPS.</p>
-</aside>
 <figure class="compare">
   <img data-label="Color 0" src="assets/images/film-grain/color-amount-0.webp" alt="A dark bar with black and white film grain, Color Amount 0." loading="lazy">
   <img data-label="Color 1" src="assets/images/film-grain/color-amount-1.webp" alt="The same bar with colored film grain, Color Amount 1." loading="lazy">
@@ -202,10 +196,7 @@
 </tbody>
 </table></div>
 <p>So by default anything more than two stops darker than mid grey counts as shadow, and anything more than two stops brighter counts as highlight.</p>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>Keep Highlights lower than Shadows and Midtones. Strong grain in bright areas tends to look a bit weird.</p>
-</aside>
 <h2 id="texture">Texture</h2>
 <p>Set a <strong>Grain Texture</strong> to use your own grain. Grain Size, Blue Grain Size and Shape are ignored then. Frame Rate, Seed, Tint, Color Amount and the Values settings still work.</p>
 <p><strong>Texture Scale</strong> (default 1) sets how many screen pixels one texel covers. At 1 it's one to one. Other values filter the texture, which lowers the grain contrast a little. A texture doesn't scale with resolution, so a scan that looks one way at 1080p looks finer at 4K.</p>
@@ -217,10 +208,7 @@
 <li>Seamless, because it's tiled across the screen.</li>
 </ul>
 <p>Virtual textures don't work with post-processing, you will get a warning.</p>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p>With a texture, Color Amount can make the grain a bit stronger, up to about 1.4× on the green channel. Check the look again after changing it.</p>
-</aside>
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="chromatic-aberration.html"><span>Previous</span>Chromatic aberration</a>

@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Halation · HLSLens documentation</title>
   <meta name="description" content="Film-style halation in HLSLens and how it differs from bloom.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -53,19 +52,18 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Halation</h1>
 
 <p>Halation is the orange glow you see around very bright lights on film. It comes from the film itself, light goes through the film, then it bounces off the back and exposes it a second time. All of this makes a soft glow appear around the brightest spots. HLSLens recreates that.</p>
 <p>The glow is deep red around lights that are only just bright enough and turns orange around the really hot ones. You can pick both glow colors yourself.</p>
-<p>It goes really well with bloom and it's great for dreamy scenes. The last image in the <a href="gallery.html#dreamy">Gallery</a> uses a lot of it.</p>
-<div class="glance">
+<p>It goes really well with bloom and it's great for dreamy scenes.</p>
+<!-- When the gallery is back: The last image in the Gallery uses a lot of it. -->
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd>The Halation category on the volume</dd>
@@ -152,14 +150,8 @@
 </tbody>
 </table></div>
 <p>Halation also looks at what is around the light. The light itself hides the glow, so you only see it on the darker pixels next to it. That's why it looks like a halo around the light and not a tint on top of it.</p>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>It works best at night, with strong lights against dark surroundings: street lamps, neon, headlights, fire, windows. In bright daytime scenes it does very little, it mostly fades out.</p>
-</aside>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p>Halation is built from the blurred bloom texture, so its size and shape follow your bloom settings.</p>
-</aside>
 <h2 id="example">Example</h2>
 <figure class="compare">
   <img data-label="Without" src="assets/images/halation/without.webp" alt="Light shining through gaps in dark metal beams, without halation." loading="lazy">

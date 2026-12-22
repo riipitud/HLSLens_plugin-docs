@@ -1,0 +1,73 @@
+/* index.html no longer uses this file. It stays for a while because browsers may still
+   have an older copy of the page that asks for it. */
+
+/* The front page */
+
+.home { --bg: #0f2f2e; --text: #f3efe6; --muted: #b4c4c0; --rule: #2a504d; --link: #f6b777; --accent: #f0a355; color-scheme: dark; }
+
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px 24px;
+}
+.top a { color: var(--text); }
+.top nav { display: flex; gap: 24px; }
+
+.intro { position: relative; overflow: hidden; background: #123c3a; }
+
+/* one drawing, turned by the browser */
+.stripes {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 150vmax;
+  height: 150vmax;
+  margin: -75vmax 0 0 -75vmax;
+  fill: #194a47;
+  animation: turn 150s linear infinite;
+  will-change: transform;
+}
+@keyframes turn { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .stripes { animation: none; } }
+
+.intro-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  align-items: center;
+  gap: 56px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 72px 24px 80px;
+}
+.intro h1 { margin: 0 0 12px; font-size: clamp(3.6rem, 7vw, 5.6rem); font-weight: 300; line-height: 1; letter-spacing: -0.04em; }
+.intro h1 b { font-weight: 700; }
+.intro p { font-size: 1.25rem; line-height: 1.4; }
+.intro .get { display: inline-block; margin-right: 18px; padding: 10px 18px; background: var(--accent); color: #1a1817; font-weight: 600; text-decoration: none; }
+.intro .get:hover { background: #ffc078; }
+
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.collage img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.collage img:first-child { grid-column: 1 / -1; }
+
+.home main { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.home h2 { margin-top: 72px; }
+.presets figure img { width: 100%; border-radius: 0; }
+.where { display: flex; align-items: flex-end; gap: 40px; margin: 72px 0 56px; }
+.where h2 { margin-top: 0; }
+.where > div { max-width: 60ch; }
+.where img { width: 190px; flex: none; }
+
+@media (max-width: 600px) {
+  .intro-inner { grid-template-columns: 1fr; gap: 28px; padding: 40px 18px 44px; }
+  .top { padding: 14px 18px; }
+  .top nav { gap: 16px; }
+  .home main { padding: 0 18px; }
+  .presets .tab-list { flex-wrap: nowrap; overflow-x: auto; }
+  .presets .tab-list label { white-space: nowrap; }
+  .where { flex-direction: column-reverse; align-items: flex-start; gap: 24px; }
+  .where img { width: 130px; }
+}

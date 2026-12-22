@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tonemapper · HLSLens documentation</title>
   <meta name="description" content="ACES and the HLSLens Perceptual tonemapper, its settings and selective color grading.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -58,18 +57,16 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Color</p>
       <h1>Tonemapper</h1>
 
 <p>A tonemapper decides how the brightness of your scene ends up on a screen. Your lights can be thousands of times brighter than your shadows, but a screen can only show a small part of that range. The tonemapper squeezes it down, how it does that has a big effect on the colors you see.</p>
 <p>HLSLens has two. <strong>ACES</strong> is the default and it's identical to the engine's own ACES tonemapper. <strong>Perceptual</strong> is my own tonemapper, built to keep colors closer to the ones you actually picked. With ACES, bright emissive lights tend to clip or drift in hue and that's the main thing Perceptual was made to fix. To switch, set <strong>Tonemapper Mode</strong> to <strong>Perceptual</strong>. You'll find it in the LUT category of the volume.</p>
-<div class="glance">
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd><strong>Tonemapper Mode</strong> in the LUT category. The Perceptual settings are in Color Correction → ChannelA → Perceptual Tonemapper.</dd>
@@ -134,10 +131,7 @@
   <img data-label="Perceptual" src="assets/images/tonemapper/perceptual-portrait.webp" alt="The same character portrait with the Perceptual tonemapper.">
   <figcaption>Drag the slider to compare ACES (left) with Perceptual (right) on a character.</figcaption>
 </figure>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>Emissive lights now show their true color, so you will most likely need to adjust the color of some lights in your scene after switching.</p>
-</aside>
 <h2 id="how-the-perceptual-tonemapper-works">How the Perceptual tonemapper works</h2>
 <p>You don't really need to know all of this, but it makes the settings easier to understand.</p>
 <div class="steps">
@@ -185,15 +179,9 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </tr>
 </tbody>
 </table></div>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>Because the three parts are separate, you can change contrast without also changing saturation. That is not really possible with ACES.</p>
-</aside>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p>The heavy math is not done every frame. The curve is saved in a color grading LUT, which is only rebuilt when a setting changes. ACES works the same way.</p>
 <p>This means overlapping post-process volumes with different color grading or color correction settings cost more: as the player moves, the settings are interpolated and the LUT has to be rebuilt constantly.</p>
-</aside>
 <p>Vignette, Bloom, Halation, Lens Flares and Film Grain are all added before the tonemapper, so they are tonemapped together with the rest of the image.</p>
 <h2 id="perceptual-settings">Perceptual settings</h2>
 <p>These are in <strong>Color Correction → ChannelA → Perceptual Tonemapper</strong> and only show up when Tonemapper Mode is Perceptual. The ACES-only groups, like Film, are hidden in that mode. Each setting also has a tooltip in the editor.</p>
@@ -407,10 +395,7 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
   <img data-label="EV 4.0" src="assets/images/tonemapper/shoulder-ev-4.webp" alt="The same wall lamp with Highlight Shoulder Start (EV) at 4.0. The glass keeps more of its orange color.">
   <figcaption>Drag the slider to compare Highlight Shoulder Start (EV) 0.0 (left) with 4.0 (right).</figcaption>
 </figure>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p><strong>Shoulder Start</strong> in the contrast curve is a different setting. It shapes the whole image. <strong>Highlight Shoulder Start (EV)</strong> only decides what counts as a very bright light.</p>
-</aside>
 <h2 id="selective-color-grading">Selective color grading</h2>
 <p>You can change the brightness, hue and saturation of each color in the scene on its own, across 12 different color channels. For example if you want the orange tones to lean a little red and be a touch darker without changing the rest of the scene.</p>
 <p>Every color has the same three settings, named after the color, for example <strong>Orange Hue-Shift</strong>.</p>
@@ -448,8 +433,8 @@ Tints, the 12 color adjustments and the black and white points are applied. Colo
 </figure>
 <h2 id="hdr-displays">HDR displays</h2>
 <p>The Perceptual curve is made for normal SDR screens. On HDR displays the final tone curve is ACES.</p>
-<aside class="callout warning">
-<p class="callout-title">Warning</p>
+<aside class="warning">
+<p><strong>HDR works differently</strong></p>
 <p>On HDR displays, Mid Point, Contrast, Black Gradient, Toe End, Shoulder Softness and Shoulder Start do nothing. The highlight fade to white and the gamut fit are not applied either. If you ship on both SDR and HDR, the two will not look the same.</p>
 </aside>
 <div class="table-wrap"><table>

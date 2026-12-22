@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lens distortion · HLSLens documentation</title>
   <meta name="description" content="Barrel and pincushion lens distortion in HLSLens.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -55,18 +54,16 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Lens distortion</h1>
 
 <p>Some lenses bend straight lines. Wide-angle lenses push the middle of the image outward so lines bow out (barrel distortion). Telephoto lenses do the opposite and lines bow inward toward the middle (pincushion distortion). It is good for effects like a drunk camera, a fisheye look, bodycam or a scope.</p>
 <p>HLSLens has both, you can use one or both at the same time.</p>
-<div class="glance">
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd>Lens Distortion on the volume, in the Barrel Distortion and Pincushion Distortion groups</dd>
@@ -163,10 +160,7 @@
 <h2 id="radius-and-falloff-together">Radius and falloff together</h2>
 <p>Intensity is how much the image bends. Radius and Falloff decide where. Radius sets how far from the center the distortion reaches and Falloff sets how it's spread inside that area.</p>
 <p>With a low Falloff the bending is spread smoothly over the whole area, like a real lens, but it's also gentler. With a high Falloff the middle of the image is magnified and its lines stay straight, the bending mainly happens in a ring close to the Radius.</p>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p>Very high values bend the screen a lot. For most projects I'd stay well below the maximum, otherwise it turns into a fisheye look.</p>
-</aside>
 <h2 id="animating-it">Animating it</h2>
 <p>Every distortion setting can be animated, in Sequencer, in a Blueprint timeline or by blending between volumes. A short pulse of Barrel Intensity on a big impact is an easy way to use it during gameplay for example.</p>
 

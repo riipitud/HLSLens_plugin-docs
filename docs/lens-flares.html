@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lens flares · HLSLens documentation</title>
   <meta name="description" content="Procedural lens flares in HLSLens: ghosts, halo, streak, glare and Lens Flare Profiles.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -59,18 +58,16 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Lens flares</h1>
 
 <p>A lens flare is what you get when a bright light hits a camera lens. A real lens is a stack of differently shaped glass elements and some of the light bounces between them before it reaches the sensor. Flares were seen as a defect for a long time and filmmakers tried to avoid them. Today they are a look of their own and used well they make an image feel more real.</p>
 <p>The flares in HLSLens are procedural. You don't have to place anything in your level for them to work, no Niagara effects or sprites. Every frame HLSLens finds the bright pixels on screen and builds the flare out of them. The engine does the same thing, HLSLens just gives you a lot more to work with.</p>
-<div class="glance">
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd>The look lives in a <strong>Lens Flare Profile</strong> asset. The volume picks the profile and has master controls under Bloom &amp; Lens Flares → Lens Flares.</dd>
@@ -82,8 +79,8 @@
 </div>
 <h2 id="how-it-works">How it works</h2>
 <p>The flare is drawn from the image itself and added before tonemapping. So anything bright can flare: the sun, headlights, a neon sign, a lit window, a reflection. If the light moves, the flare moves with it, also if it changes color the flare does too.</p>
-<aside class="callout warning">
-<p class="callout-title">Only what is on screen can flare</p>
+<aside class="warning">
+<p><strong>Only what is on screen can flare</strong></p>
 <p>A light that is behind the camera or just off the edge of the screen makes no flare. Exposure matters too. The same light can flare in a dark scene and not in a bright one, so you might need to adjust the threshold after changing exposure.</p>
 </aside>
 <p>Flares are an artistic imitation of a lens rather than a simulation of one specific lens, so shape them however you need.</p>
@@ -256,10 +253,7 @@
 </tbody>
 </table></div>
 </details>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>With Source Radius Min and Max you can make ghosts that only appear when the light is near the edge of the screen, or only near the center. It's a nice way to make the flare feel alive when the camera moves.</p>
-</aside>
 <p>These apply to all ghosts in the profile at once:</p>
 <div class="table-wrap"><table>
 <thead>
@@ -529,9 +523,9 @@
     <label for="glare-ds">Diffraction Starburst</label>
   </div>
   <div class="tab-panels">
-    <figure><img src="assets/images/lens-flares/glare-three-streak.webp" alt="Paper lanterns on a building at night with Three Streak glare: a tapered star of streaks on each light." loading="lazy"><figcaption>Three Streak</figcaption></figure>
-    <figure><img src="assets/images/lens-flares/glare-directional-blur.webp" alt="The same lanterns with Directional Blur glare: the lights are smeared into soft rays." loading="lazy"><figcaption>Directional Blur</figcaption></figure>
-    <figure><img src="assets/images/lens-flares/glare-diffraction-starburst.webp" alt="The same lanterns with Diffraction Starburst glare: thin spiky stars on each light." loading="lazy"><figcaption>Diffraction Starburst</figcaption></figure>
+    <figure><img src="assets/images/lens-flares/glare-three-streak.webp" alt="Paper lanterns on a building at night with Three Streak glare: a tapered star of streaks on each light." width="1400" height="660" loading="lazy"><figcaption>Three Streak</figcaption></figure>
+    <figure><img src="assets/images/lens-flares/glare-directional-blur.webp" alt="The same lanterns with Directional Blur glare: the lights are smeared into soft rays." width="1400" height="660" loading="lazy"><figcaption>Directional Blur</figcaption></figure>
+    <figure><img src="assets/images/lens-flares/glare-diffraction-starburst.webp" alt="The same lanterns with Diffraction Starburst glare: thin spiky stars on each light." width="1400" height="660" loading="lazy"><figcaption>Diffraction Starburst</figcaption></figure>
   </div>
 </div>
 <p class="section-note">The same scene with each glare mode. Pick a tab to switch between them.</p>
@@ -695,10 +689,7 @@
 </tr>
 </tbody>
 </table></div>
-<aside class="callout performance">
-<p class="callout-title">Performance</p>
 <p>Directional Blur is much cheaper than Three Streak and has more to tweak. If performance matters a lot, I'd use it. With some tuning it can look quite close to the Three Streak glare.</p>
-</aside>
 <h3 id="diffraction-starburst">Diffraction Starburst</h3>
 <p>This mode makes the star a real camera aperture produces. Every blade edge makes two spikes, so with an even blade count you get as many spikes as blades, with an odd count you get twice as many. The Diffraction Star and Star Filter presets use it.</p>
 <div class="table-wrap"><table>
@@ -930,10 +921,7 @@
 </tbody>
 </table></div>
 <p>Which pixels are bright enough to flare is decided by the <a href="bloom.html#threshold">threshold</a>, which lens flares share with bloom. By default (<strong>Bloom Only</strong>) the flares have no threshold at all, so even dim lights add a little to them.</p>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>For a different color mood, change the Tint, or make your own gradient and use it as the Master Gradient.</p>
-</aside>
 <h2 id="common-questions">Common questions</h2>
 <details>
 <summary>Do I need to set anything up on my lights?</summary>

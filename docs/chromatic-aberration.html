@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chromatic aberration · HLSLens documentation</title>
   <meta name="description" content="Basic and Spectral chromatic aberration, fringe controls and depth masking.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -53,19 +52,17 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Chromatic aberration</h1>
 
 <p>Chromatic aberration is colored fringing you see near the edges of a photo. A real lens bends each color of light by a slightly different amount. So red, green and blue don't land in exactly the same place. You get thin colored edges around bright high-contrast things and they get stronger toward the corners.</p>
 <p>HLSLens recreates that with a lot more control over the look. You can also limit the effect to a distance range so only the background fringes.</p>
 <p>Bloom and halation are added from a separate texture, so the glow itself doesn't get a fringe. Bright lights fringe at their real brightness.</p>
-<div class="glance">
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd>The Chromatic aberration category on the volume</dd>
@@ -127,10 +124,7 @@
 </tbody>
 </table></div>
 <p>The center of the screen always stays clean, the effect fades out right around it.</p>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>Try an Anamorphic Ratio above 1. The fringes stretch sideways, which gives a cinema-lens look and makes the effect feel a bit more unique.</p>
-</aside>
 <figure class="compare">
   <img data-label="Ratio 1" src="assets/images/chromatic-aberration/anamorphic-1.webp" alt="City lights at night with chromatic aberration at Anamorphic Ratio 1. The color fringes are short.">
   <img data-label="Ratio 2.5" src="assets/images/chromatic-aberration/anamorphic-2-5.webp" alt="The same city lights at Anamorphic Ratio 2.5. The color fringes stretch out sideways.">
@@ -179,14 +173,8 @@
   <img src="assets/images/chromatic-aberration/depth-background.webp" alt="A stylized farm seen through a wooden fence. The fence in the foreground is clean, while the barn, windmill and clouds in the distance have strong colored fringes.">
   <figcaption>Chromatic aberration on the background only.</figcaption>
 </figure>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>The sky counts as infinitely far away, so with depth masking on it gets the full effect. Set Depth Max Distance if you want a clean sky.</p>
-</aside>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p>Depth is checked at the pixel being drawn, so a bit of color from a near object can still leak into a background fringe right next to its edge.</p>
-</aside>
 
       <nav class="pager" aria-label="Previous and next page">
       <a class="prev" href="halation.html"><span>Previous</span>Halation</a>

@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>LUT blending · HLSLens documentation</title>
   <meta name="description" content="Blend LUTs and color correction by scene depth, a custom mask or time of day.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -54,13 +53,11 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Color</p>
       <h1>LUT blending</h1>
 
 <p>LUT blending lets one volume hold two complete color grades and blend between them. It's not blending only two LUT textures, each grade has all of the color correction settings as well. So you can, for example, give the shadows a warmer tint close to the camera and a colder one in the distance.</p>
@@ -134,11 +131,9 @@
 </figure>
 <h2 id="custom-mask-blending">Custom mask blending</h2>
 <p>Add a grayscale texture as the <strong>Custom Blend Mask</strong>. Black shows ChannelA, white shows ChannelB and grey mixes them. The texture is stretched to fill the screen whatever its size or aspect ratio.</p>
-<aside class="callout note">
-<p class="callout-title">Weapon scopes: a possible future use</p>
+<h3 id="weapon-scopes">Weapon scopes: a possible future use</h3>
 <p>One idea for custom masks is a weapon scope: tint, desaturate or darken what's seen through the scope, or everything around it. The image below shows what that can look like.</p>
 <p>It isn't something you can rely on yet. The mask is fixed to the screen, so as soon as the scope moves, sways or the weapon bobs, the mask no longer lines up with it. Making this work well is on the roadmap as a possible future improvement, but there's no promise on when or how.</p>
-</aside>
 <figure>
   <img src="assets/images/lut-blending/scope-example.webp" alt="Looking through a weapon scope in a brick courtyard. The scene around the scope is desaturated." loading="lazy">
   <figcaption>An example of the scope idea. Not currently supported for moving scopes.</figcaption>

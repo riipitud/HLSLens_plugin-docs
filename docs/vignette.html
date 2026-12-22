@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vignette and damage indicators · HLSLens documentation</title>
   <meta name="description" content="The HLSLens vignette and the directional damage indicator system.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -52,13 +51,11 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Vignette and damage indicators</h1>
 
 <h2 id="vignette">Vignette</h2>
@@ -118,8 +115,8 @@
 <h2 id="damage-indicators">Damage indicators</h2>
 <p>The damage indicator shows the player where a hit came from by lighting up the edge of the screen on that side. It uses the vignette, but it's driven from Blueprints, because the direction, strength and color change with every hit.</p>
 <p>It currently works in <strong>singleplayer only</strong>.</p>
-<aside class="callout warning">
-<p class="callout-title">Keep Vignette Intensity above 0</p>
+<aside class="warning">
+<p><strong>Keep Vignette Intensity above 0</strong></p>
 <p>The damage indicators are drawn by the vignette, so they disappear when Vignette Intensity is 0. If you want damage indicators without a visible vignette, set Vignette Intensity to a tiny value like 0.01.</p>
 </aside>
 <h3 id="setup">Setup</h3>

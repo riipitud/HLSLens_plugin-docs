@@ -5,15 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bloom · HLSLens documentation</title>
   <meta name="description" content="The HLSLens bloom: threshold, falloff, quality modes and every setting.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
   <header class="site-header">
     <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
+      <img src="assets/brand/logo.webp" alt="" width="40" height="40">
       <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
     </a>
     <a class="menu-link" href="#site-nav">Menu</a>
   </header>
@@ -22,7 +21,7 @@
     <nav class="sidebar" id="site-nav" aria-label="Documentation">
       <p class="nav-group">Getting started</p>
       <ul>
-        <li><a href="index.html">Overview</a></li>
+        <li><a href="overview.html">Overview</a></li>
         <li><a href="installation.html">Installation</a></li>
         <li><a href="quick-start.html">Quick start</a></li>
       </ul>
@@ -59,18 +58,16 @@
         <li><a href="console-variables.html">Console variables</a></li>
         <li><a href="performance.html">Performance</a></li>
         <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
         <li><a href="about.html">About and contact</a></li>
       </ul>
     </nav>
 
     <main>
-      <p class="kicker">Effects</p>
       <h1>Bloom</h1>
 
 <p>Bloom is the soft glow around bright things. Camera lenses and eyes both scatter a bit of light from anything bright, so a street lamp never has a perfectly sharp edge, it glows. That glow is a big part of why a scene feels bright and not flat.</p>
 <p>HLSLens replaces Unreal's built-in bloom. Lights, emissive materials, the sky, a shiny reflection, anything bright enough will glow.</p>
-<div class="glance">
+<div class="facts">
 <dl>
 <dt>Where to find it</dt>
 <dd>Bloom &amp; Lens Flares → Bloom, and Bloom &amp; Lens Flares → Threshold</dd>
@@ -137,10 +134,7 @@ Stack the copies back together into one smooth glow.</p>
 </tr>
 </tbody>
 </table></div>
-<aside class="callout performance">
-<p class="callout-title">Performance</p>
 <p>I recommend that you start with Standard and only switch to Cinematic if you can actually see a difference in your scene. Both of the modes look fairly similar.</p>
-</aside>
 <h2 id="threshold">Threshold</h2>
 <p>The threshold decides how bright a pixel has to be before it glows. Anything darker than the Threshold Level is ignored, the Knee softens the cutoff so things don't pop on and off.</p>
 <p>Bloom and lens flares share this section, and <strong>Threshold Mode</strong> chooses which of them gets a threshold:</p>
@@ -192,10 +186,7 @@ Stack the copies back together into one smooth glow.</p>
 </tr>
 </tbody>
 </table></div>
-<aside class="callout tip">
-<p class="callout-title">Tip</p>
 <p>For a fully realistic look you can disable the threshold, since in the real world every bright surface blooms a little. A threshold is still a great way to stop the whole scene from glowing too much and getting that dreamy look.</p>
-</aside>
 <h2 id="shaping-the-glow">Shaping the glow</h2>
 <p>Think of a street lamp. The <strong>core</strong> is the sharp bright part right around the bulb, the <strong>body</strong> is the medium glow where most of the bloom is, the <strong>haze</strong> is the wide faint glow further out. Falloff and the four sliders control this.</p>
 <div class="table-wrap"><table>
@@ -345,10 +336,7 @@ Stack the copies back together into one smooth glow.</p>
 </tr>
 </tbody>
 </table></div>
-<aside class="callout note">
-<p class="callout-title">Note</p>
 <p>The default Tint is very dark grey (about 0.08), not white. Keep that in mind if you set the Tint to white, the bloom gets roughly twelve times brighter, that is why the tint is set to grey by default.</p>
-</aside>
 <h2 id="looks-you-can-create">Looks you can create</h2>
 <p>A few ideas to start from. I'd still tune everything to your own scene, but these should point you in the right direction.</p>
 <div class="table-wrap"><table>

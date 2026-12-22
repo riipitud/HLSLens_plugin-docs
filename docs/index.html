@@ -3,156 +3,169 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HLSLens documentation</title>
-  <meta name="description" content="What HLSLens is and where to find each part of the documentation.">
-  <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="style.css">
+  <title>HLSLens · Lens flares, bloom and tonemapping for Unreal Engine 5</title>
+  <meta name="description" content="HLSLens is a post-processing plugin for Unreal Engine 5: lens flares, bloom, halation, film grain and tonemapping.">
+  <link rel="icon" href="assets/favicon.png?v=2" type="image/png">
+  <link rel="preload" href="assets/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3">
+  <!-- The styles for this page are in the page itself, so it can never load without them. -->
+  <style>
+    .home { --bg: #141319; --text: #f4f1f8; --muted: #b5aec6; --rule: #3a3154; --link: #f6b777; --accent: #f0a355; color-scheme: dark; }
+    .home code { background: #2a2539; color: var(--text); }
+    .home main { border: 0; }
+    .home :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+    .intro { --x: 62%; --y: 240px; position: relative; overflow: hidden; background: radial-gradient(circle 75vmax at var(--x) var(--y), #4a3690, #31235f 35%, #21183f 70%, #171520); }
+
+    /* one drawing, turned by the browser. Bright in the middle, gone at the edge */
+    .stripes {
+      position: absolute;
+      top: var(--y);
+      left: var(--x);
+      width: 180vmax;
+      height: 180vmax;
+      margin: -90vmax 0 0 -90vmax;
+      animation: turn 150s linear infinite;
+      will-change: transform;
+    }
+    @keyframes turn { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { .stripes { animation: none; } }
+
+    /* fades the stripes into the page below */
+    .intro::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(rgba(20, 19, 25, 0), #141319 85%); }
+
+    .top, .layout-front, .more { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    .top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
+    .top a { color: var(--text); text-decoration: none; }
+    .top a:hover { text-decoration: underline; }
+    .top img { display: block; border-radius: 10px; }
+    .top nav { display: flex; gap: 26px; }
+
+    /* 12 columns. The second picture covers the lower left corner of the main one */
+    .layout-front { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; padding-top: 48px; }
+    .words { grid-area: 1 / 1 / 2 / 5; padding-top: 34px; }
+    .main-picture { grid-area: 1 / 5 / 3 / 13; margin-top: 100px; margin-right: calc(-1 * min(130px, max(28px, (100vw - 1280px) / 2 + 28px))); }
+    .second-picture { grid-area: 1 / 1 / 4 / 7; align-self: end; margin-top: 430px; }
+    .setup { grid-area: 3 / 7 / 4 / 13; padding: 34px 0 0 16px; }
+
+    .words h1 { margin: 0 0 18px; font-size: clamp(3.8rem, 7vw, 5.8rem); font-weight: 300; line-height: 0.9; letter-spacing: -0.045em; }
+    .words h1 b { font-weight: 700; }
+    .words p { max-width: 17em; margin: 0 0 18px; font-size: 1.2rem; line-height: 1.35; }
+    .words a { white-space: nowrap; }
+    .get { display: inline-block; margin-right: 12px; padding: 9px 17px; background: var(--accent); color: #1a1817; font-weight: 600; text-decoration: none; }
+    .get:hover { background: #ffc078; }
+
+    .main-picture, .second-picture { position: relative; }
+    .second-picture { z-index: 1; }
+    .main-picture > img:first-child, .second-picture > img:first-child { display: block; width: 100%; height: auto; }
+    .second-picture > img:first-child { box-shadow: 0 0 0 8px #1a1528; }
+
+    /* the characters hold on to the top edge of the pictures */
+    .peek { position: absolute; bottom: 100%; height: auto; }
+    .pilot { left: 16%; width: 14.5%; transform: translateY(14.4%); }
+    .fox { left: 34%; width: 22.5%; transform: translateY(9.4%); }
+    .fox-2 { left: 4%; width: 27%; transform: translateY(9.4%); }
+
+    .setup ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+    .setup li { position: relative; margin: 0 0 12px; padding-left: 34px; font-size: 1.12rem; line-height: 1.45; counter-increment: step; }
+    .setup li::before { content: counter(step); position: absolute; left: 0; color: var(--accent); font-weight: 600; }
+    .setup p { margin: 0; padding-left: 34px; color: var(--muted); }
+
+    .more { margin-top: 88px; margin-bottom: 72px; }
+    .more h2 { margin: 0 0 18px; }
+    .more img { display: block; width: 100%; height: auto; border-radius: 0; }
+    .notes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin: 20px 0 80px; }
+    .notes p { margin: 0; }
+    .included { max-width: 44em; font-size: 1.12rem; line-height: 1.6; }
+
+    @media (max-width: 900px) {
+      .intro { --x: 50%; --y: 380px; }
+      .top, .layout-front, .more { padding-left: 16px; padding-right: 16px; }
+      .top { padding-top: 14px; }
+      .top nav { gap: 16px; }
+      .layout-front { display: block; }
+      .notes { grid-template-columns: 1fr; gap: 16px; margin-bottom: 56px; }
+      .layout-front { padding-top: 34px; }
+      .words { padding: 0; }
+      .words p { max-width: none; }
+      .main-picture { margin: 26vw -16px 0 0; }
+      .second-picture { width: 80%; margin-top: 21vw; }
+      .fox-2 { left: 8%; }
+      .setup { padding: 34px 0 0; }
+      .more { margin-top: 64px; }
+    }
+  </style>
 </head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="index.html">
-      <img src="assets/images/logo.png" alt="" width="28" height="28">
-      <span class="wordmark"><b>HLSL</b>ens</span>
-      <span class="brand-sub">Documentation</span>
-    </a>
-    <a class="menu-link" href="#site-nav">Menu</a>
-  </header>
+<body class="home">
 
-  <div class="layout">
-    <nav class="sidebar" id="site-nav" aria-label="Documentation">
-      <p class="nav-group">Getting started</p>
-      <ul>
-        <li><a href="index.html" aria-current="page">Overview</a>
-          <ul class="on-page">
-            <li><a href="#before-you-start">Before you start</a></li>
-            <li><a href="#effects">Effects</a></li>
-            <li><a href="#color-and-exposure">Color and exposure</a></li>
-            <li><a href="#reference">Reference</a></li>
-          </ul>
-        </li>
-        <li><a href="installation.html">Installation</a></li>
-        <li><a href="quick-start.html">Quick start</a></li>
-      </ul>
-      <p class="nav-group">Effects</p>
-      <ul>
-        <li><a href="lens-flares.html">Lens flares</a></li>
-        <li><a href="bloom.html">Bloom</a></li>
-        <li><a href="halation.html">Halation</a></li>
-        <li><a href="chromatic-aberration.html">Chromatic aberration</a></li>
-        <li><a href="film-grain.html">Film grain</a></li>
-        <li><a href="lens-distortion.html">Lens distortion</a></li>
-        <li><a href="vignette.html">Vignette and damage indicators</a></li>
-      </ul>
-      <p class="nav-group">Color</p>
-      <ul>
-        <li><a href="tonemapper.html">Tonemapper</a></li>
-        <li><a href="lut-blending.html">LUT blending</a></li>
-        <li><a href="local-exposure.html">Local exposure</a></li>
-      </ul>
-      <p class="nav-group">Reference</p>
-      <ul>
-        <li><a href="console-variables.html">Console variables</a></li>
-        <li><a href="performance.html">Performance</a></li>
-        <li><a href="troubleshooting.html">Troubleshooting</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="about.html">About and contact</a></li>
-      </ul>
-    </nav>
+  <div class="intro">
+    <svg class="stripes" viewBox="-100 -100 200 200" aria-hidden="true">
+      <radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
+        <stop offset="0" stop-color="#cdbbff" stop-opacity="0.75"/>
+        <stop offset="0.17" stop-color="#8a6be0" stop-opacity="0.5"/>
+        <stop offset="0.46" stop-color="#6a4cc0" stop-opacity="0.25"/>
+        <stop offset="0.9" stop-color="#6a4cc0" stop-opacity="0"/>
+      </radialGradient>
+      <path fill="url(#shade)" d="M0 0L100 0L96.6 25.9ZM0 0L86.6 50L70.7 70.7ZM0 0L50 86.6L25.9 96.6ZM0 0L0 100L-25.9 96.6ZM0 0L-50 86.6L-70.7 70.7ZM0 0L-86.6 50L-96.6 25.9ZM0 0L-100 0L-96.6 -25.9ZM0 0L-86.6 -50L-70.7 -70.7ZM0 0L-50 -86.6L-25.9 -96.6ZM0 0L-0 -100L25.9 -96.6ZM0 0L50 -86.6L70.7 -70.7ZM0 0L86.6 -50L96.6 -25.9Z"/>
+    </svg>
 
-    <main>
-      <p class="kicker">Getting started</p>
-      <h1>Overview</h1>
-
-<p>HLSLens replaces parts of Unreal Engine 5's post-processing with custom made effects, written in HLSL. It adds its own volume, the <strong>Advanced Post Process Volume</strong> and every setting lives in that volume's Details panel. So it works like the engine's Post Process Volume. The plugin doesn't delete or modify any engine files.</p>
-<p>If you're new, start with <a href="installation.html">Installation</a> and then the <a href="quick-start.html">Quick start</a>.</p>
-<h2 id="before-you-start">Before you start</h2>
-<aside class="callout warning">
-<p class="callout-title">A volume is required</p>
-<p>Without an Advanced Post Process Volume in your level, the custom effects have nothing to read their settings from.</p>
-</aside>
-<ul>
-<li>Most optional effects are off by default. Film Grain, Chromatic Aberration and Lens Distortion start at intensity 0.0.</li>
-<li>The Perceptual tonemapper changes your look. It shows emissive colors more accurately, so you'll likely need to adjust some light colors. ACES is still there and works with every HLSLens effect.</li>
-<li>HLSLens costs slightly more GPU time than the engine's default post-processing. The <a href="performance.html">Performance</a> page has the numbers.</li>
-<li>Motion blur, depth of field, anti-aliasing, global illumination and reflections aren't touched. They work the same as with the engine's post-processing.</li>
-</ul>
-<h2 id="effects">Effects</h2>
-<div class="effects">
-<p><a href="lens-flares.html">
-  <span class="name">Lens flares</span>
-  <span class="desc">Ghosts, halo, streak and three kinds of glare, saved in reusable lens profiles. Seven presets included.</span>
-</a>
-<a href="bloom.html">
-  <span class="name">Bloom</span>
-  <span class="desc">A Kawase-blur bloom built to avoid the rings the engine's bloom can show in its falloff.</span>
-</a>
-<a href="halation.html">
-  <span class="name">Halation</span>
-  <span class="desc">The red-orange film glow around the brightest lights.</span>
-</a>
-<a href="chromatic-aberration.html">
-  <span class="name">Chromatic aberration</span>
-  <span class="desc">Basic and Spectral fringing, anamorphic stretch and depth masking.</span>
-</a>
-<a href="film-grain.html">
-  <span class="name">Film grain</span>
-  <span class="desc">Procedural or texture-based grain with separate strength for shadows, midtones and highlights.</span>
-</a>
-<a href="lens-distortion.html">
-  <span class="name">Lens distortion</span>
-  <span class="desc">Barrel and pincushion distortion that can be used together.</span>
-</a>
-<a href="vignette.html">
-  <span class="name">Vignette and damage indicators</span>
-  <span class="desc">A colorable vignette, and a directional damage indicator driven from Blueprints.</span>
-</a></p>
-</div>
-<h2 id="color-and-exposure">Color and exposure</h2>
-<div class="effects">
-<p><a href="tonemapper.html">
-  <span class="name">Tonemapper</span>
-  <span class="desc">ACES, or the Perceptual tonemapper that keeps lights closer to their real color. Selective control over 12 colors.</span>
-</a>
-<a href="lut-blending.html">
-  <span class="name">LUT blending</span>
-  <span class="desc">Two full color grades blended by distance, a mask or the time of day.</span>
-</a>
-<a href="local-exposure.html">
-  <span class="name">Local exposure</span>
-  <span class="desc">The engine's local exposure plus HLSLens' own method and highlight rescue.</span>
-</a></p>
-</div>
-<h2 id="reference">Reference</h2>
-<div class="effects">
-<p><a href="console-variables.html">
-  <span class="name">Console variables</span>
-  <span class="desc">Turning HLSLens on and off, debug overlays and fine-tuning.</span>
-</a>
-<a href="performance.html">
-  <span class="name">Performance</span>
-  <span class="desc">Cost per effect, benchmarks against the engine's default post-processing, and how to make it cheaper.</span>
-</a>
-<a href="troubleshooting.html">
-  <span class="name">Troubleshooting</span>
-  <span class="desc">Exposure, brightness, glare and other common problems.</span>
-</a>
-<a href="gallery.html">
-  <span class="name">Gallery</span>
-  <span class="desc">The engine's default look next to HLSLens.</span>
-</a>
-<a href="about.html">
-  <span class="name">About and contact</span>
-  <span class="desc">Who makes HLSLens, how to get in touch, and privacy.</span>
-</a></p>
-</div>
-
-      <nav class="pager" aria-label="Previous and next page">
-      <a class="next" href="installation.html"><span>Next</span>Installation</a>
+    <header class="top">
+      <a href="index.html"><img src="assets/brand/logo.webp" alt="HLSLens" width="48" height="48"></a>
+      <nav aria-label="Main">
+        <a href="overview.html">Docs</a>
+        <a href="performance.html">Performance</a>
+        <a href="about.html">Contact</a>
       </nav>
-    </main>
+    </header>
+
+    <div class="layout-front">
+      <div class="words">
+        <h1><b>HLSL</b>ens</h1>
+        <p>Lens flares, bloom and tonemapping for Unreal&nbsp;Engine&nbsp;5</p>
+        <p><a class="get" href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">Get it on Fab</a> <a href="overview.html">Read the docs</a></p>
+      </div>
+
+      <div class="main-picture">
+        <img src="assets/pictures/front-neon.webp" alt="Yellow neon signs glowing on a dark street" width="1600" height="998">
+        <img class="peek pilot" src="assets/brand/pilot-peek.webp" alt="" width="341" height="261">
+        <img class="peek fox" src="assets/brand/fox-peek.webp" alt="" width="540" height="397">
+      </div>
+
+      <div class="second-picture">
+        <img src="assets/pictures/front-corridor.webp" alt="A character in a corridor with bright stars and streaks on the lamps" width="1200" height="720">
+        <img class="peek fox-2" src="assets/brand/fox-peek-right.webp" alt="" width="540" height="397">
+      </div>
+
+      <div class="setup">
+        <ol>
+          <li>Enable HLSLens under <strong>Edit → Plugins</strong> and restart the editor.</li>
+          <li>Drag an <strong>Advanced Post Process Volume</strong> into your level.</li>
+          <li>Change what you want in its Details panel.</li>
+        </ol>
+        <p>Bloom, lens flares, halation and a light vignette are already on. Anything set to 0.0 is off and costs nothing. <a href="quick-start.html">Quick start</a></p>
+      </div>
+    </div>
   </div>
+
+  <main class="more">
+    <h2>In the editor</h2>
+    <a href="assets/pictures/front-editor.webp"><img src="assets/pictures/front-editor.webp" alt="The Unreal Editor with HLSLens. The tonemapper debug view is drawn over the scene on the left. On the right are a lens flare profile and, under it, the Details panel of the volume." width="2000" height="951" loading="lazy"></a>
+    <div class="notes">
+      <p><strong>Debug view</strong>, on the left. <code>r.HLSLens.Tonemapper.Debug 1</code> draws the tonemapper curve over your scene. This curve is broken, and the red lines say which values to fix.</p>
+      <p><strong>Lens flare profile</strong>, top right. Every lens flare look is a data asset. Start from one of the preset buttons and change it from there.</p>
+      <p><strong>Details panel</strong>, bottom right. The volume works just like the engine's own Post Process Volume: tick a setting, then change it.</p>
+    </div>
+
+    <h2>What's in it</h2>
+    <div class="included">
+      <p><a href="lens-flares.html">Lens flares</a> with seven presets, <a href="bloom.html">bloom</a>, <a href="halation.html">halation</a>, <a href="chromatic-aberration.html">chromatic aberration</a>, <a href="film-grain.html">film grain</a>, <a href="lens-distortion.html">lens distortion</a> and a <a href="vignette.html">vignette</a> that can also show where damage came from.</p>
+      <p>For color there is a second <a href="tonemapper.html">tonemapper</a> next to ACES, and <a href="lut-blending.html">LUT blending</a> by time of day or by distance.</p>
+      <p>Questions or bugs: <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a></p>
+    </div>
+  </main>
+
   <footer class="site-footer">
-    <p>HLSLens documentation by <strong>Riipitud</strong> · <a href="mailto:riipitud@gmail.com">riipitud@gmail.com</a> · <a href="https://www.fab.com/listings/c26661c8-1361-46d6-a72d-710aba5a2811">HLSLens on Fab</a> · <a href="about.html">About, contact and privacy</a></p>
+    <p>HLSLens by Riipitud. All pictures were captured in Unreal Engine 5, characters and scenes are not included. <a href="about.html">Contact and privacy</a></p>
   </footer>
 </body>
 </html>
