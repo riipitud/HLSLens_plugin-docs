@@ -15,26 +15,9 @@
     .home main { border: 0; }
     .home :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-    .intro { --x: 62%; --y: 240px; position: relative; overflow: hidden; background: radial-gradient(circle 75vmax at var(--x) var(--y), #4a3690, #31235f 35%, #21183f 70%, #171520); }
+    .intro { overflow: hidden; background: linear-gradient(#31235f, #21183f 45%, #141319); }
 
-    /* one drawing, turned by the browser. Bright in the middle, gone at the edge */
-    .stripes {
-      position: absolute;
-      top: var(--y);
-      left: var(--x);
-      width: 180vmax;
-      height: 180vmax;
-      margin: -90vmax 0 0 -90vmax;
-      animation: turn 150s linear infinite;
-      will-change: transform;
-    }
-    @keyframes turn { to { transform: rotate(360deg); } }
-    @media (prefers-reduced-motion: reduce) { .stripes { animation: none; } }
-
-    /* fades the stripes into the page below */
-    .intro::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 60%; background: linear-gradient(rgba(20, 19, 25, 0), #141319 85%); }
-
-    .top, .layout-front, .more { position: relative; z-index: 1; max-width: 1280px; margin: 0 auto; padding: 0 28px; }
+    .top, .layout-front, .more { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
     .top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
     .top a { color: var(--text); text-decoration: none; }
     .top a:hover { text-decoration: underline; }
@@ -45,13 +28,13 @@
     .layout-front { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: 20px; padding-top: 48px; }
     .words { grid-area: 1 / 1 / 2 / 5; padding-top: 34px; }
     .main-picture { grid-area: 1 / 5 / 3 / 13; margin-top: 100px; margin-right: calc(-1 * min(130px, max(28px, (100vw - 1280px) / 2 + 28px))); }
-    .second-picture { grid-area: 1 / 1 / 4 / 7; align-self: end; margin-top: 430px; }
+    .second-picture { grid-area: 1 / 1 / 4 / 7; align-self: end; margin-top: 340px; }
     .setup { grid-area: 3 / 7 / 4 / 13; padding: 34px 0 0 16px; }
 
     .words h1 { margin: 0 0 18px; font-size: clamp(3.8rem, 7vw, 5.8rem); font-weight: 300; line-height: 0.9; letter-spacing: -0.045em; }
     .words h1 b { font-weight: 700; }
     .words p { max-width: 17em; margin: 0 0 18px; font-size: 1.2rem; line-height: 1.35; }
-    .words a { white-space: nowrap; }
+    .words a, .setup a { white-space: nowrap; }
     .get { display: inline-block; margin-right: 12px; padding: 9px 17px; background: var(--accent); color: #1a1817; font-weight: 600; text-decoration: none; }
     .get:hover { background: #ffc078; }
 
@@ -60,11 +43,10 @@
     .main-picture > img:first-child, .second-picture > img:first-child { display: block; width: 100%; height: auto; }
     .second-picture > img:first-child { box-shadow: 0 0 0 8px #1a1528; }
 
-    /* the characters hold on to the top edge of the pictures */
+    /* the characters hold on to the top edge of the main picture */
     .peek { position: absolute; bottom: 100%; height: auto; }
     .pilot { left: 16%; width: 14.5%; transform: translateY(14.4%); }
     .fox { left: 34%; width: 22.5%; transform: translateY(9.4%); }
-    .fox-2 { left: 4%; width: 27%; transform: translateY(9.4%); }
 
     .setup ol { margin: 0; padding: 0; list-style: none; counter-reset: step; }
     .setup li { position: relative; margin: 0 0 12px; padding-left: 34px; font-size: 1.12rem; line-height: 1.45; counter-increment: step; }
@@ -79,7 +61,6 @@
     .included { max-width: 44em; font-size: 1.12rem; line-height: 1.6; }
 
     @media (max-width: 900px) {
-      .intro { --x: 50%; --y: 380px; }
       .top, .layout-front, .more { padding-left: 16px; padding-right: 16px; }
       .top { padding-top: 14px; }
       .top nav { gap: 16px; }
@@ -89,8 +70,7 @@
       .words { padding: 0; }
       .words p { max-width: none; }
       .main-picture { margin: 26vw -16px 0 0; }
-      .second-picture { width: 80%; margin-top: 21vw; }
-      .fox-2 { left: 8%; }
+      .second-picture { width: 80%; margin-top: 28px; }
       .setup { padding: 34px 0 0; }
       .more { margin-top: 64px; }
     }
@@ -99,16 +79,6 @@
 <body class="home">
 
   <div class="intro">
-    <svg class="stripes" viewBox="-100 -100 200 200" aria-hidden="true">
-      <radialGradient id="shade" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="100">
-        <stop offset="0" stop-color="#cdbbff" stop-opacity="0.75"/>
-        <stop offset="0.17" stop-color="#8a6be0" stop-opacity="0.5"/>
-        <stop offset="0.46" stop-color="#6a4cc0" stop-opacity="0.25"/>
-        <stop offset="0.9" stop-color="#6a4cc0" stop-opacity="0"/>
-      </radialGradient>
-      <path fill="url(#shade)" d="M0 0L100 0L96.6 25.9ZM0 0L86.6 50L70.7 70.7ZM0 0L50 86.6L25.9 96.6ZM0 0L0 100L-25.9 96.6ZM0 0L-50 86.6L-70.7 70.7ZM0 0L-86.6 50L-96.6 25.9ZM0 0L-100 0L-96.6 -25.9ZM0 0L-86.6 -50L-70.7 -70.7ZM0 0L-50 -86.6L-25.9 -96.6ZM0 0L-0 -100L25.9 -96.6ZM0 0L50 -86.6L70.7 -70.7ZM0 0L86.6 -50L96.6 -25.9Z"/>
-    </svg>
-
     <header class="top">
       <a href="index.html"><img src="assets/brand/logo.webp" alt="HLSLens" width="48" height="48"></a>
       <nav aria-label="Main">
@@ -133,7 +103,6 @@
 
       <div class="second-picture">
         <img src="assets/pictures/front-corridor.webp" alt="A character in a corridor with bright stars and streaks on the lamps" width="1200" height="720">
-        <img class="peek fox-2" src="assets/brand/fox-peek-right.webp" alt="" width="540" height="397">
       </div>
 
       <div class="setup">
@@ -149,7 +118,7 @@
 
   <main class="more">
     <h2>In the editor</h2>
-    <a href="assets/pictures/front-editor.webp"><img src="assets/pictures/front-editor.webp" alt="The Unreal Editor with HLSLens. The tonemapper debug view is drawn over the scene on the left. On the right are a lens flare profile and, under it, the Details panel of the volume." width="2000" height="951" loading="lazy"></a>
+    <a href="assets/pictures/front-editor.webp?v=2"><img src="assets/pictures/front-editor.webp?v=2" alt="The Unreal Editor with HLSLens. The tonemapper debug view is drawn over the scene on the left. On the right are a lens flare profile and, under it, the Details panel of the volume." width="2000" height="948" loading="lazy"></a>
     <div class="notes">
       <p><strong>Debug view</strong>, on the left. <code>r.HLSLens.Tonemapper.Debug 1</code> draws the tonemapper curve over your scene. This curve is broken and the red lines say which values to fix.</p>
       <p><strong>Lens flare profile</strong>, top right. Every lens flare look is a data asset. Start from one of the preset buttons and change it from there.</p>
