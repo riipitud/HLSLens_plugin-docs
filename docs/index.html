@@ -15,7 +15,8 @@
     .home main { border: 0; }
     .home :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
 
-    .intro { overflow: hidden; background: linear-gradient(#31235f, #21183f 45%, #141319); }
+    /* rings.svg is a still picture. It fades to the page colour by itself */
+    .intro { overflow: hidden; background: #141319 url(assets/brand/rings.svg) 50% 0 / max(2560px, 100%) auto no-repeat; }
 
     .top, .layout-front, .more { max-width: 1280px; margin: 0 auto; padding: 0 28px; }
     .top { display: flex; align-items: center; justify-content: space-between; padding-top: 18px; }
@@ -41,7 +42,7 @@
     .main-picture, .second-picture { position: relative; }
     .second-picture { z-index: 1; }
     .main-picture > img:first-child, .second-picture > img:first-child { display: block; width: 100%; height: auto; }
-    .second-picture > img:first-child { box-shadow: 0 0 0 8px #1a1528; }
+    .second-picture > img:first-child { box-shadow: 0 0 0 8px #17141f; }
 
     /* the characters hold on to the top edge of the main picture */
     .peek { position: absolute; bottom: 100%; height: auto; }
@@ -61,6 +62,7 @@
     .included { max-width: 44em; font-size: 1.12rem; line-height: 1.6; }
 
     @media (max-width: 900px) {
+      .intro { background-position: 60% 0; background-size: 2000px auto; }
       .top, .layout-front, .more { padding-left: 16px; padding-right: 16px; }
       .top { padding-top: 14px; }
       .top nav { gap: 16px; }
